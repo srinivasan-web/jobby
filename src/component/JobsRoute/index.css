@@ -1,0 +1,228 @@
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+  color: #333;
+  animation: bgMotion 20s linear infinite alternate;
+}
+
+@keyframes bgMotion {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Layout Container */
+.jobs-container {
+  display: flex;
+  min-height: 100vh;
+  backdrop-filter: blur(4px);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 25%;
+  background: rgba(255, 255, 255, 0.2);
+  border-right: 2px solid #fff;
+  padding: 30px;
+  animation: fadeInLeft 1s ease;
+}
+
+/* Profile Section */
+.profile-container {
+  text-align: center;
+  animation: zoomIn 1s ease-in-out;
+  color: #fff;
+}
+
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.profile-pic:hover {
+  transform: rotate(10deg) scale(1.05);
+}
+
+.profile-container h1 {
+  font-size: 1.5rem;
+  margin: 10px 0;
+}
+
+.profile-container p {
+  font-size: 1rem;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.25);
+  animation: fadeInRight 1s ease;
+}
+
+/* Search */
+.main-content input[type='search'] {
+  padding: 10px 20px;
+  width: 300px;
+  border: none;
+  border-radius: 30px;
+  background: #fff;
+  margin-right: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.main-content button {
+  background: linear-gradient(to right, #ff6a00, #ee0979);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.main-content button:hover {
+  transform: scale(1.1);
+}
+
+/* Filters */
+.main-content h3 {
+  margin: 25px 0 10px;
+  color: #fff;
+  text-shadow: 1px 1px #000;
+}
+
+label {
+  display: block;
+  margin: 5px 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  margin-right: 10px;
+  transform: scale(1.2);
+}
+
+/* Job Cards */
+.jobs-list {
+  list-style: none;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.job-card {
+  display: flex;
+  background: linear-gradient(145deg, #ffffff, #f3f3f3);
+  border-radius: 15px;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  animation: cardAppear 0.6s ease-in-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 20px #8e2de2;
+}
+
+.job-card img {
+  width: 60px;
+  height: 60px;
+  margin-right: 20px;
+  border-radius: 10px;
+}
+
+.job-card h3 {
+  margin: 0;
+  color: #4b0082;
+}
+
+.job-card p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Failure / Retry */
+.failure-view {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.failure-view button {
+  background-color: #dc2626;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.failure-view button:hover {
+  background-color: #b91c1c;
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
